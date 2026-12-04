@@ -9,6 +9,7 @@ class UsersController < ApplicationController
     # If the user is invalid, re-render the sign-up form:
     unless @user.valid?
       @cap_token = params["cap-token"]
+      Rails.logger.error "Errors on user sign-up: #{@user.errors.full_messages}"
       render action: :new, status: :unprocessable_entity
       return
     end
