@@ -3,6 +3,11 @@ class ReportsController < ApplicationController
   before_action :authenticate_user, only: [ :status, :download, :rerun ]
 
   def show
+    if @report.failed?
+      render :failed
+      return
+    end
+
     @months = @report.months.to_a
 
     @highest_bg = { value: 0, timestamp: nil, instances: 1 }

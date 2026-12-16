@@ -84,6 +84,14 @@ div.errors {
   padding: 1rem;
   border-radius: 0.33rem;
   margin-bottom: 1rem;
+
+  h2 {
+    margin: 0 0 1rem 0;
+  }
+
+  a {
+    color: color-mix(red, black);
+  }
 }
 
 div.flash-error {

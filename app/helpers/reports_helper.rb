@@ -48,4 +48,8 @@ module ReportsHelper
     "#{bg} ".html_safe +
       content_tag(:span, @report.unit, class: "unit #{small ? 'small' : ''}")
   end
+
+  def hosted_version?
+    ENV.fetch("DW_HOSTED", false).present?
+  end
 end

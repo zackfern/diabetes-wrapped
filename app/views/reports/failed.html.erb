@@ -1,0 +1,37 @@
+<div class="errors">
+  <h2>Something went wrong...</h2>
+
+  <p>
+    Unfortunately something unexpected happened while generating your Diabetes Wrapped
+    and it could not be finished.
+  </p>
+
+  <% if hosted_version? %>
+    <p>
+      If you'd like us to investigate and try fixing the bug, please email
+      <%= mail_to "support@diabeteswrapped.com" %> from the same email
+      address you signed up with and we'll look into it.
+    </p>
+
+    <p>
+      If you'd like, you can provide permission to debug the problem using your Nightscout instance.
+      This means that the creator of this project can see your data (e.g. CGM readings and insulin data),
+      but <b>it will not be shared or stored</b> and <b>we won't attempt to access your data without your permission!</b>
+    </p>
+
+    <p>
+      If you don't want us to use your data for debugging, please provide details like which version of Nightscout you are running
+      to help make the investigation easier.
+    </p>
+  <% else %>
+    <p>
+      If you'd like, you can open an
+      <%= link_to "issue on GitHub", "https://github.com/zackfern/diabetes-wrapped/issues", target: :blank %>
+      for us to try investigating.
+    </p>
+
+    <p>
+      Please provide details like which version if Nightscout you are running.
+    </p>
+  <% end %>
+</div>
