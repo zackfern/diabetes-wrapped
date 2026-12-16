@@ -6,7 +6,8 @@ class Report < ApplicationRecord
   #   but doesn't contain complete stats for the year.
   # - finished - The Report is complete, visible, and represents the entire year.
   #   This will only happen for reports generated or re-run in the following calendar year.
-  enum :status, [ :not_started, :in_progress, :incomplete, :finished ], default: :not_started
+  # - failed - The report could not complete because of an internal or unexpected error.
+  enum :status, [ :not_started, :in_progress, :incomplete, :finished, :failed ], default: :not_started
 
   belongs_to :user
   has_many :months, class_name: "ReportMonth", dependent: :destroy
@@ -18,7 +19,7 @@ class Report < ApplicationRecord
   delegate :unit, to: :user
 
   def visible?
-    incomplete? || finished?
+    incomplete? || finished? || failed?
   end
 
   def profiles_cache_key
