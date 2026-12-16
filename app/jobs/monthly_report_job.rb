@@ -13,6 +13,12 @@ class MonthlyReportJob < ApplicationJob
     Time.use_zone(user.timezone) { block.call }
   end
 
+  # If we get an error, discard the job so that we can mark the Report as failed:
+  discard_on StandardError
+  after_discard do |job, exception|
+    @report.failed!
+  end
+
   def perform(report_id, month)
     # Heads up, we find @report in the around_perform method above.
 
